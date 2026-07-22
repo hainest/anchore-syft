@@ -49,6 +49,7 @@ const (
 	LuaRocksPkg             Type = "lua-rocks"
 	RpmPkg                  Type = "rpm"
 	RustPkg                 Type = "rust-crate"
+	SpackPkg                Type = "spack"
 	SwiftPkg                Type = "swift"
 	SwiplPackPkg            Type = "swiplpack"
 	TerraformPkg            Type = "terraform"
@@ -96,6 +97,7 @@ var AllPkgs = []Type{
 	LuaRocksPkg,
 	RpmPkg,
 	RustPkg,
+	SpackPkg,
 	SwiftPkg,
 	SwiplPackPkg,
 	TerraformPkg,
@@ -182,6 +184,8 @@ func (t Type) PackageURLType() string {
 		return "wordpress-plugin"
 	case HomebrewPkg:
 		return "homebrew"
+	case SpackPkg:
+		return packageurl.TypeSpack
 	default:
 		// TODO: should this be a "generic" purl type instead?
 		return ""
